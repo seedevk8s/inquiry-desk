@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+      console.log('1 — 첫 줄');
+      setTimeout(() => console.log('3 — 0ms 뒤에 실행하라고 한 줄'), 0);
+      fetch('order.html').then(() => console.log('4 — 응답을 받은 뒤의 줄'));
+      console.log('2 — 마지막 줄');
+    </script>    
+</body>
+</html>

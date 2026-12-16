@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="고객 문의를 접수하고 처리 상태를 관리하는 화면">
+    <title>고객 문의 관리</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/check.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1>고객 문의 관리</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">문의 목록</a></li>
+          <li><a href="about.html">만든 사람</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="layout">
+      <section class="panel">
+        <h2>문의 접수</h2>
+        <form id="form">
+          <label>제목 <input name="title" required minlength="5" maxlength="60"></label>
+          <label>유형
+            <select name="type" required>
+              <option value="">선택</option>
+              <option>결제</option>
+              <option>배송</option>
+              <option>계정</option>
+              <option>오류</option>
+              <option>기타</option>
+            </select>
+          </label>
+          <label>내용 <textarea name="body" rows="5" required maxlength="1000"></textarea></label>
+          <p id="error" class="error" role="alert"></p>
+          <button type="submit">접수</button>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>문의 목록</h2>
+          <p id="summary" class="count"></p>
+        </div>
+        <ul id="stats" class="stats"></ul>
+        <ul id="list" class="list"></ul>
+        <button type="button" id="reset" class="reset">처음 데이터로</button>
+      </section>
+    </main>
+    <footer>
+      <p>고객 지원 팀 · 평일 09:00 ~ 18:00</p>
+    </footer>
+  </body>
+</html>

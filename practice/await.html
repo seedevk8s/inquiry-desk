@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script type="module">
+      function wait(ms) {
+        return new Promise((resolve) => setTimeout(() => resolve(`${ms}ms 뒤의 값`), ms));
+      }        
+
+      console.log('A — 호출하기 전');
+      wait(300).then((value) => console.log('C — then 이 받은 값:', value));
+      console.log('B — 호출한 바로 다음 줄');
+
+      const value = await wait(600);
+      console.log('D — await 가 받은 값:', value);      
+
+      try {
+        await fetch('http://localhost:3999/');
+      } catch (err) {
+        console.log('E — catch 가 받은 오류:', err.name, '·', err.message);
+      }
+
+      console.log('F — await 를 빠뜨리면:', String(wait(100)));      
+    </script>
+</body>
+</html>
