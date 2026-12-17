@@ -4,22 +4,26 @@
  *   main.js ─┬─ data.js     문의 데이터와 함수(DOM 없음)
  *            ├─ storage.js  저장 · 읽기
  *            └─ render.js   배열 → 화면
+  *           └─ api.js      네트워크 요청(처음 데이터 · 내 서버)* 
  */
-import { SEED, addInquiry, removeInquiry, updateStatus } from './data.js';
 import { load, save, clear } from './storage.js';
 import { render } from './render.js';
+import { loadSeed, askAssist } from './api.js';
+import { addInquiry, removeInquiry, updateStatus } from './data.js';
 
-let inquiries = load() ?? SEED;
+let inquiries = [];
+let assist = {};
 
 const form = document.querySelector('#form');
 const list = document.querySelector('#list');
 const errorBox = document.querySelector('#error');
 const resetButton = document.querySelector('#reset');
+const stateBox = document.querySelector('#state');
 
 function setItems(items) {
   inquiries = items;
   save(items);
-  render(items);
+  render(items, assist);
 }
 
 list.addEventListener('click', (e) => {
@@ -54,8 +58,47 @@ form.addEventListener('submit', (e) => {
 
 resetButton.addEventListener('click', () => {
   clear();
-  inquiries = load() ?? SEED;
   render(inquiries);
 });
 
-render(inquiries);
+async function start() {
+  const saved = load();
+  if (saved !== null) {
+    inquiries = saved;
+    render(inquiries, assist);
+    return;
+  }
+  stateBox.textContent = '처음 데이터를 받는 중…';
+  stateBox.classList.remove('fail');
+  try {
+    inquiries = await loadSeed();
+    stateBox.textContent = '';
+  } catch (err) {
+    stateBox.textContent = `처음 데이터를 받지 못했습니다 — ${err.message}`;
+    stateBox.classList.add('fail');
+  }
+  render(inquiries, assist);
+}
+
+list.addEventListener('click', async (e) => {
+  if (!e.target.matches('.ai')) {
+    return;
+  }
+  const id = Number(e.target.closest('.item').dataset.id);
+  const q = inquiries.find((x) => x.id === id);
+  try {
+    const answer = await askAssist(q);
+    assist = { ...assist, [id]: answer };
+  } catch (err) {
+    assist = { ...assist, [id]: { error: `요청하지 못했습니다 — ${err.message}` } };
+  }
+  render(inquiries, assist);
+});
+
+resetButton.addEventListener('click', () => {
+  assist = {};
+  clear();
+  start();
+});
+
+start();

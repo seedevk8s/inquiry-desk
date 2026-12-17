@@ -114,3 +114,8 @@ footer { padding: 0 24px var(--space); color: var(--color-sub); font-size: .875r
 @media (min-width: 48rem) {
   .layout { grid-template-columns: 20rem minmax(0, 1fr); align-items: start; }
 }
+.state { min-height: 1.25rem; margin: 0 0 8px; color: var(--color-sub); font-size: .875rem; }
+.state.fail { color: #b91c1c; }
+.assist { margin-top: 8px; padding: 10px; border-radius: 6px; background: #f0fdf4; font-size: .875rem; white-space: pre-wrap; }
+.assist.fail { background: #fef2f2; color: #b91c1c; }
+.item .ai { padding: 4px 10px; background: #0f766e; }

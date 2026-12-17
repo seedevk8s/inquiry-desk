@@ -1,15 +1,3 @@
-// data.js — 문의 데이터와 그 데이터를 다루는 함수만 작성한다. 화면(DOM)을 모른다 — 그래서 Console 에서 이 파일만 가져와 확인할 수 있다.
-export const SEED = [
-  { id: 1, title: '결제가 두 번 됐어요', type: '결제', status: '완료', createdAt: '2026-03-03' },
-  { id: 2, title: '배송지를 바꾸고 싶어요', type: '배송', status: '처리중', createdAt: '2026-03-03' },
-  { id: 3, title: '비밀번호를 잊었어요', type: '계정', status: '접수', createdAt: '2026-03-04' },
-  { id: 4, title: '결제 화면에서 오류가 나요', type: '오류', status: '접수', createdAt: '2026-03-05' },
-  { id: 5, title: '쿠폰이 적용되지 않았어요', type: '결제', status: '처리중', createdAt: '2026-03-05' },
-  { id: 6, title: '회원 탈퇴는 어디서 하나요', type: '계정', status: '완료', createdAt: '2026-03-06' },
-  { id: 7, title: '주문 내역이 보이지 않아요', type: '오류', status: '접수', createdAt: '2026-03-09' },
-  { id: 8, title: '환불은 언제 되나요', type: '결제', status: '접수', createdAt: '2026-03-10' },
-];
-
 export const TODAY = '2026-03-10';
 const LIMIT_DAYS = 3;
 const DAY_MS = 24 * 60 * 60 * 1000;
