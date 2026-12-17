@@ -1,5 +1,4 @@
 import {
-  SEED,
   TYPES,
   isOpen,
   isOverdue,
@@ -10,7 +9,9 @@ import {
   countBy,
   countText,
 } from './data.js';
+import { loadSeed } from './api.js';
 
+const SEED = await loadSeed();
 
 const ids = (list) => list.map((q) => q.id).join(',');
 
